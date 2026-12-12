@@ -1,12 +1,14 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { LearningResource } from './learning-resource/learning-resource';
+import { AuthComponent } from './auth/auth';
+
+
 
 @Component({
-  imports: [RouterOutlet],
   selector: 'app-root',
-  styleUrl: './app.css',
+  standalone: true,
   templateUrl: './app.html',
+  styleUrl: './app.css',
+  imports: [AuthComponent, LearningResource],
 })
-export class App {
-  protected readonly title = signal('angular-directive-deep-dive');
-}
+export class AppComponent { }
