@@ -4,4 +4,9 @@
   <hr />
 
   <app-auth />
+
+  @if(this.isAdmin()){
+    <p>Admin Panel</p>
+  }
+
 </main>
