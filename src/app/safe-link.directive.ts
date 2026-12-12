@@ -1,6 +1,6 @@
 import { Directive, input } from "@angular/core";
 
-// Custom directive to enhance the behavior of anchor tags
+// Custom Attribute Directive to enhance the behavior of anchor tags
 @Directive({
     selector: 'a[appSafeLink]',
     host: {
