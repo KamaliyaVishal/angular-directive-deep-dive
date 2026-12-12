@@ -2,13 +2,14 @@ import { Component, computed, inject } from '@angular/core';
 import { LearningResource } from './learning-resource/learning-resource';
 import { AuthComponent } from './auth/auth';
 import { AuthService } from './auth/auth.service';
+import { AuthDirective } from './auth/auth.directive';
 
 @Component({
   selector: 'app-root',
   standalone: true,
   templateUrl: './app.html',
   styleUrl: './app.css',
-  imports: [AuthComponent, LearningResource],
+  imports: [AuthComponent, LearningResource, AuthDirective],
 })
 export class AppComponent {
   private authService = inject(AuthService);

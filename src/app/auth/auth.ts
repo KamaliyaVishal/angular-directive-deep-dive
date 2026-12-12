@@ -2,6 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from './auth.service';
 
+// AuthComponent: Custom Structure Directive for Authentication
 @Component({
   imports: [FormsModule],
   selector: 'app-auth',

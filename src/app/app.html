@@ -5,8 +5,10 @@
 
   <app-auth />
 
-  @if(this.isAdmin()){
+  <!-- @if(this.isAdmin()){
     <p>Admin Panel</p>
-  }
+  } -->
+
+  <p appAuthDirective="admin">Admin Panel</p>
 
 </main>
