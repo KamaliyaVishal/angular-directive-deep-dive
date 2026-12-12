@@ -1,4 +1,4 @@
-import { Directive } from "@angular/core";
+import { Directive, input } from "@angular/core";
 
 // Custom directive to enhance the behavior of anchor tags
 @Directive({
@@ -8,13 +8,20 @@ import { Directive } from "@angular/core";
     },
 })
 export class SafeLinkDirective {
+
+    queryParam = input('my-app', { alias: 'appSafeLink' });
+
     constructor() {
-        console.log('SafeLinkDirective initialized');
+        //console.log('SafeLinkDirective initialized');
     }
 
     onConfirmPageLeave(event: MouseEvent) {
         if (!confirm('Are you sure you want to leave this page?')) {
             event.preventDefault();
+        } else {
+            // Allow navigation to proceed
+            const address = (event.target as HTMLAnchorElement).href;
+            (event.target as HTMLAnchorElement).href = address + '?from=' + this.queryParam();
         }
     }
 
