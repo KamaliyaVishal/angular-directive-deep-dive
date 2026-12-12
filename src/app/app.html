@@ -10,8 +10,13 @@
   } -->
 
   <!--authDirective: Custom Structure Directive for Authentication-->
-  <ng-template appAuthDirective="admin">
+  <!-- <ng-template appAuthDirective="admin">
     <p>Admin Panel</p>
-  </ng-template>
+  </ng-template> -->
+
+  <!-- Alternative approach: * under the hood work as ng-template-->
+  <p *appAuthDirective="'admin'" class="protected-content admin">Admin Panel</p>
+  <p *appAuthDirective="'user'" class="protected-content unauthenticated">User Panel</p>
+  <p *appAuthDirective="'guest'" class="protected-content authenticated">Guest Panel</p>
 
 </main>
