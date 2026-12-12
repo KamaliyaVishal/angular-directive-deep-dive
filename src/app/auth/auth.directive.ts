@@ -1,22 +1,25 @@
-import { Directive, effect, inject, input } from '@angular/core';
+import { Directive, effect, inject, input, TemplateRef, ViewContainerRef } from '@angular/core';
 import { Permission } from './auth.model';
 import { AuthService } from './auth.service';
 
+// AuthDirective: Custom Structure Directive for Authentication
 @Directive({
   selector: '[appAuthDirective]',
 })
 export class AuthDirective {
 
-  userType = input.required<Permission>({alias: 'appAuthDirective'});
+  userType = input.required<Permission>({ alias: 'appAuthDirective' });
   private authService = inject(AuthService);
+  private templateRef = inject(TemplateRef);
+  private viewContainerRef = inject(ViewContainerRef);
 
   constructor() {
     effect(() => {
       if (this.authService.activePermission() === this.userType()) {
-        console.log('User has permission to view this content');
+        this.viewContainerRef.createEmbeddedView(this.templateRef);
       }
       else {
-        console.log('User does not have permission to view this content');
+        this.viewContainerRef.clear();
       }
     });
 
